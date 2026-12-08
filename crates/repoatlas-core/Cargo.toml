@@ -13,14 +13,14 @@ description = "Shared application core for RepoAtlas"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 dunce = "1"
 fs2 = "0.4"
-rusqlite = { version = "0.41", features = ["bundled", "backup", "fallible_uint"] }
+rusqlite = { version = "0.43", features = ["bundled", "backup", "fallible_uint"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
 toml = "1.1"
 uuid = { version = "1", features = ["v4", "serde"] }
 portable-pty = "0.9"
-sysinfo = "0.39.6"
+sysinfo = "0.40.5"
 cap-std = "4.0.3"
 cap-fs-ext = "4.0.3"
 ignore = "0.4.33"
@@ -36,7 +36,7 @@ reqwest = { version = "0.13", default-features = false, features = ["blocking", 
 tempfile = "3"
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_Security", "Win32_Security_Credentials", "Win32_System_JobObjects", "Win32_System_Pipes", "Win32_System_Threading"] }
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_Security", "Win32_Security_Credentials", "Win32_System_JobObjects", "Win32_System_Pipes", "Win32_System_Threading"] }
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
