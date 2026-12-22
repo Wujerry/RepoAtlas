@@ -338,7 +338,7 @@ jobs:
           Write-Output "NSIS installer hooks present: $hooks"
 
       - name: Set up Rust
-        uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # rust-toolchain v1
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # rust-toolchain v1
         with:
           toolchain: 1.97.1
           target: ${{ matrix.target }}
@@ -350,7 +350,7 @@ jobs:
 
       - name: Build and upload Tauri bundles
         if: ${{ !contains(matrix.target, 'apple-darwin') || needs.create-release.outputs.macos-ready != 'true' }}
-        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1
+        uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1
         env:
           # Without Apple Developer credentials, use Tauri's documented ad-hoc
           # identity on macOS. Do not define APPLE_CERTIFICATE as an empty
@@ -362,7 +362,7 @@ jobs:
 
       - name: Build and upload signed macOS Tauri bundles
         if: ${{ contains(matrix.target, 'apple-darwin') && needs.create-release.outputs.macos-ready == 'true' }}
-        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1
+        uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1
         env:
           APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
